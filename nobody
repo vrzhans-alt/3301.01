@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EH ADA 99% NIH</title>
+  <meta name="description" content="Halaman satir pedas (tanpa kata kotor) untuk menggelitik orang yang merasa paling hebat / sok suci." />
+  <style>
+    :root{
+      --bg:#0f172a;
+      --card:#0b1220;
+      --accent:#ff6b6b;
+      --accent-2:#ffd166;
+      --muted:#9aa4b2;
+      --glass: rgba(255,255,255,0.04);
+      --radius:12px;
+      --shadow: 0 18px 50px rgba(2,6,23,.6);
+      --mono: "Segoe UI Mono", "Roboto Mono", monospace;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, #071026 0%, #0f172a 60%);
+      color:#e6eef8;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:980px;
+      display:grid;
+      grid-template-columns: 1fr 360px;
+      gap:24px;
+    }
+    @media (max-width:980px){ .wrap{ grid-template-columns:1fr; } }
+
+    .panel{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      padding:22px;
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    h1{
+      margin:0 0 6px 0;
+      font-size:20px;
+      letter-spacing:-0.2px;
+      color:var(--accent-2);
+    }
+    p.lead{
+      margin:0 0 16px 0;
+      color:var(--muted);
+      line-height:1.55;
+    }
+
+    .callout{
+      display:flex;
+      gap:12px;
+      align-items:flex-start;
+      background:linear-gradient(90deg, rgba(255,107,107,0.06), rgba(255,255,255,0.01));
+      border-left:4px solid var(--accent);
+      padding:12px;
+      border-radius:8px;
+      margin:12px 0;
+      color:#fff;
+      font-style:italic;
+    }
+
+    .controls{ display:flex; gap:10px; flex-wrap:wrap; margin-top:12px }
+    .btn{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.06);
+      padding:10px 14px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:700;
+      color:var(--accent-2);
+      transition: transform .12s ease, box-shadow .12s ease, background .12s;
+    }
+    .btn.primary{
+      background:var(--accent);
+      color:#081223;
+      border-color:transparent;
+      box-shadow: 0 10px 30px rgba(255,107,107,.12);
+    }
+    .btn.ghost{
+      background:transparent;
+      color:var(--muted);
+    }
+
+    .result{
+      margin-top:18px;
+      min-height:110px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:18px;
+      border-radius:10px;
+      font-weight:800;
+      color:#fff;
+      font-size:1.05rem;
+      line-height:1.4;
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.06));
+      border:1px solid rgba(255,255,255,0.02);
+    }
+
+    .small{ font-size:13px; color:var(--muted) }
+
+    /* Right column */
+    .mirror{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:12px;
+      padding:16px;
+      border:1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 18px 50px rgba(2,6,23,0.6);
+    }
+    .glass{
+      height:300px;
+      border-radius:10px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:14px;
+      color:var(--muted);
+      font-weight:800;
+      position:relative;
+      overflow:hidden;
+      border:1px dashed rgba(255,255,255,0.03);
+    }
+    .sticker{
+      position:absolute;
+      left:12px;
+      top:12px;
+      background:#081223;
+      color:var(--accent);
+      border-radius:8px;
+      padding:6px 8px;
+      font-size:12px;
+      font-weight:800;
+      transform:rotate(-6deg);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+    }
+
+    ul.lines{ margin:12px 0 0 0; padding:0; list-style:none; display:grid; gap:8px }
+    ul.lines li{
+      background: rgba(255,255,255,0.02);
+      border-radius:8px;
+      padding:10px 12px;
+      color:var(--muted);
+      font-weight:700;
+      border:1px solid rgba(255,255,255,0.02);
+    }
+
+    .copyTip{ margin-top:10px; font-size:13px; color:var(--muted) }
+
+    /* small animation for pulse */
+    .pulse {
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      background:rgba(255,107,107,0.12);
+      color:var(--accent-2);
+      font-weight:800;
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse{
+      0%{ transform:scale(1); opacity:1 }
+      50%{ transform:scale(1.03); opacity:0.9 }
+      100%{ transform:scale(1); opacity:1 }
+    }
+
+    /* accessibility focus */
+    button:focus{ outline:3px solid rgba(255,107,107,0.12); outline-offset:3px }
+
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main">
+    <main class="panel" aria-labelledby="title">
+      <h1 id="title">MAHKOTANYA NIH</h1>
+
+      <div class="callout">
+        <div style="font-size:20px; color:var(--accent)">🔥</div>
+        <div>
+          <div style="font-weight:800">Inti</div>
+          <div class="small">1) Ngaku paling hebat, bukti prestasi cuma status. 2) Merasa paling suci, tapi menutup kesalahan sendiri. 3) Sarkasme: kalau sehebat itu, silakan lomba pamer — pasti juara.</div>
+        </div>
+      </div>
+
+      <div class="controls" role="region" aria-label="Kontrol sindiran">
+        <button class="btn primary" id="oneBtn">Pilih: Ngaku Hebat</button>
+        <button class="btn primary" id="twoBtn">Pilih: Sok Suci</button>
+        <button class="btn primary" id="threeBtn">Pilih: Sarkasme</button>
+        <button class="btn ghost" id="randBtn">Acak Pedas</button>
+        <button class="btn" id="copyBtn">Salin</button>
+      </div>
+
+      <div class="result" id="result" aria-live="polite">
+        <div>
+          <div style="font-size:18px; color:var(--accent-2); font-weight:900">Belum ada sindiran — pilih tombol.</div>
+        </div>
+      </div>
+
+      <div class="small" style="margin-top:12px"</div>
+    </main>
+
+    <aside class="mirror" aria-labelledby="mirrorTitle">
+      <div id="mirrorTitle" style="font-weight:800;margin-bottom:8px;color:var(--accent-2)">Variasi Pesan</div>
+      <div class="glass" role="img" aria-label="Cermin sindiran">
+        <div class="sticker">TOPIC</div>
+        <div>
+          <div style="font-weight:900;color:#fff;margin-bottom:8px">Contoh baris (pedas)</div>
+          <ul class="lines" id="lines">
+            <li>Ngaku paling hebat, padahal bukti prestasi cuma status di media sosial.</li>
+            <li>Merasa paling suci, tapi kesalahan sendiri ditutup rapat—mudah menunjuk, susah introspeksi.</li>
+            <li>Kalau benar sehebat itu, silakan bikin lomba pamer kesombongan—juaranya jelas kamu: tampil tanpa karya.</li>
+          </ul>
+          <div class="copyTip">Tekan <strong>Salin</strong> untuk menyalin pesan yang sedang tampil.</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // Elemen
+    const result = document.getElementById('result');
+    const linesList = document.getElementById('lines');
+    const oneBtn = document.getElementById('oneBtn');
+    const twoBtn = document.getElementById('twoBtn');
+    const threeBtn = document.getElementById('threeBtn');
+    const randBtn = document.getElementById('randBtn');
+    const copyBtn = document.getElementById('copyBtn');
+
+    // Pesan berdasarkan 3 inti
+    const groupOne = [
+      "Ngaku paling hebat, padahal bukti prestasi cuma status di media sosial.",
+      "Hebat versi kamu: komentar tajam, aksi minim. Buktikan di lapangan, bukan di timeline.",
+      "Selalunya ribut soal standar—tapi standar sendiri siapa yang pegang?"
+    ];
+    const groupTwo = [
+      "Merasa paling suci, tapi kesalahan sendiri ditutup rapat—mudah menunjuk, susah introspeksi.",
+      "Suci di mulut, berantakan di tindakan. Integritas bukan etalase.",
+      "Kamu sering menghakimi, jarang minta maaf. Itu namanya bukan suci—itu namanya pertunjukan."
+    ];
+    const groupThree = [
+      "Kalau benar sehebat itu, silakan bikin lomba pamer kesombongan—juaranya pasti kamu: banyak omong, sedikit kerja.",
+      "Sarkasme leveling up: lebih banyak bicara soal moral orang lain daripada memperbaiki diri sendiri.",
+      "Kamu koleksi pujian, bukan bukti. Juara dunia kata-kata, pecundang perbuatan."
+    ];
+
+    function show(text){
+      // tampilkan dengan gaya tajam
+      result.innerHTML = `<div style="max-width:720px">${text}</div>`;
+      // highlight matching line in side list if present
+      Array.from(linesList.children).forEach(li => {
+        if(li.textContent.trim() === text.trim()){
+          li.style.background = 'linear-gradient(90deg, rgba(255,107,107,0.12), rgba(255,210,130,0.06))';
+          li.style.color = '#fff';
+        } else {
+          li.style.background = 'rgba(255,255,255,0.02)';
+          li.style.color = 'var(--muted)';
+        }
+      });
+    }
+
+    // Handlers
+    oneBtn.addEventListener('click', () => show(pickRandom(groupOne)));
+    twoBtn.addEventListener('click', () => show(pickRandom(groupTwo)));
+    threeBtn.addEventListener('click', () => show(pickRandom(groupThree)));
+    randBtn.addEventListener('click', () => {
+      const all = [...groupOne, ...groupTwo, ...groupThree];
+      show(pickRandom(all));
+    });
+
+    copyBtn.addEventListener('click', async () => {
+      const text = result.textContent.trim();
+      if(!text){
+        copyBtn.textContent = 'Tidak ada yang disalin';
+        setTimeout(()=> copyBtn.textContent = 'Salin', 1200);
+        return;
+      }
+      try{
+        await navigator.clipboard.writeText(text);
+        copyBtn.textContent = 'Tersalin ✓';
+        setTimeout(()=> copyBtn.textContent = 'Salin', 1400);
+      } catch(e){
+        // fallback
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try{ document.execCommand('copy'); copyBtn.textContent = 'Tersalin ✓'; } catch {}
+        ta.remove();
+        setTimeout(()=> copyBtn.textContent = 'Salin', 1400);
+      }
+    });
+
+    function pickRandom(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+
+    // inisialisasi: tampilkan satu baris dari setiap kelompok minimal di side list (already present)
+      </script>
+    </body>
+    </body>
+</html>
